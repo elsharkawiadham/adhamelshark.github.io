@@ -1,5 +1,13 @@
 const menuToggle = document.querySelector(".menu-toggle");
 const primaryNavigation = document.querySelector("#primary-navigation");
+const siteHeader = document.querySelector(".site-header");
+
+function updateHeaderSize() {
+  siteHeader.classList.toggle("is-compact", window.scrollY > 24);
+}
+
+updateHeaderSize();
+window.addEventListener("scroll", updateHeaderSize, { passive: true });
 
 function setNavigationOpen(isOpen) {
   menuToggle.setAttribute("aria-expanded", String(isOpen));
@@ -150,14 +158,6 @@ lightboxImage.addEventListener("touchcancel", () => {
 }, { passive: true });
 
 const creativeSlides = [
-  {
-    type: "video",
-    title: "Robot with a VR headset",
-    category: "Short-form video",
-    caption: "A robot figure wearing a VR headset.",
-    src: "assets/creative/media/robot-headset.mp4",
-    poster: "assets/creative/media/robot-headset-poster.png"
-  },
   {
     type: "instagram",
     title: "Instagram Reel",
@@ -376,3 +376,114 @@ function enableCreativeSwipe(element) {
 enableCreativeSwipe(creativeSlideshow);
 enableCreativeSwipe(creativeLightbox);
 renderCreativeSlide(0);
+
+const themeToggle = document.querySelector(".theme-toggle");
+const hero = document.querySelector(".hero-prototype");
+const heroVisual = document.querySelector(".hero-visual");
+const heroCopy = [...document.querySelectorAll("[data-hero-side]")];
+const heroModeButtons = [...document.querySelectorAll("[data-hero-mode]")];
+const narrowHero = window.matchMedia("(max-width: 680px)");
+let pointerInsideHero = false;
+let resetFrame = 0;
+let resetTimeout = 0;
+
+themeToggle.addEventListener("click", () => {
+  const isLight = themeToggle.getAttribute("aria-checked") !== "true";
+  document.documentElement.classList.toggle("hero-theme-light", isLight);
+  themeToggle.setAttribute("aria-checked", String(isLight));
+  document.querySelector('meta[name="theme-color"]').content = isLight ? "#F4F2F8" : "#121827";
+});
+
+function updateHeroCopy(reveal) {
+  const offset = (reveal - 50) / 50;
+  const creativeApproach = Math.max(0, -offset);
+  const technicalApproach = Math.max(0, offset);
+
+  heroCopy[0].style.setProperty("--hero-copy-tone", `${creativeApproach * 100}%`);
+  heroCopy[0].style.setProperty("--hero-copy-opacity", String(1 - (technicalApproach * 0.22)));
+  heroCopy[1].style.setProperty("--hero-copy-tone", `${technicalApproach * 100}%`);
+  heroCopy[1].style.setProperty("--hero-copy-opacity", String(1 - (creativeApproach * 0.22)));
+}
+
+function setHeroReveal(value, smoothReset = false) {
+  const reveal = Math.min(100, Math.max(0, value));
+  if (resetFrame) {
+    cancelAnimationFrame(resetFrame);
+    resetFrame = 0;
+  }
+  window.clearTimeout(resetTimeout);
+
+  if (smoothReset) {
+    heroVisual.classList.add("is-resetting");
+    resetFrame = requestAnimationFrame(() => {
+      heroVisual.style.setProperty("--hero-reveal", `${reveal}%`);
+      resetFrame = 0;
+      resetTimeout = window.setTimeout(() => {
+        heroVisual.classList.remove("is-resetting");
+      }, 300);
+    });
+  } else {
+    heroVisual.classList.remove("is-resetting");
+    heroVisual.style.setProperty("--hero-reveal", `${reveal}%`);
+  }
+
+  updateHeroCopy(reveal);
+}
+
+function focusedHeroSide() {
+  return document.activeElement.closest?.("[data-hero-side]")?.dataset.heroSide ?? null;
+}
+
+hero.addEventListener("pointermove", (event) => {
+  if (narrowHero.matches || (event.pointerType !== "mouse" && event.pointerType !== "pen")) {
+    return;
+  }
+
+  pointerInsideHero = true;
+  const bounds = hero.getBoundingClientRect();
+  setHeroReveal(((event.clientX - bounds.left) / bounds.width) * 100);
+});
+
+hero.addEventListener("pointerleave", (event) => {
+  if (event.pointerType !== "mouse" && event.pointerType !== "pen") {
+    return;
+  }
+
+  pointerInsideHero = false;
+  const focusedSide = focusedHeroSide();
+  if (focusedSide) {
+    setHeroReveal(focusedSide === "creative" ? 0 : 100);
+  } else {
+    setHeroReveal(50, true);
+  }
+});
+
+hero.addEventListener("focusin", (event) => {
+  const side = event.target.closest?.("[data-hero-side]")?.dataset.heroSide;
+  if (side) {
+    setHeroReveal(side === "creative" ? 0 : 100);
+  }
+});
+
+hero.addEventListener("focusout", () => {
+  requestAnimationFrame(() => {
+    const side = focusedHeroSide();
+    if (side) {
+      setHeroReveal(side === "creative" ? 0 : 100);
+    } else if (!pointerInsideHero) {
+      setHeroReveal(50, true);
+    }
+  });
+});
+
+heroModeButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    const isCreative = button.dataset.heroMode === "creative";
+    setHeroReveal(isCreative ? 0 : 100);
+    heroModeButtons.forEach((control) => {
+      control.setAttribute("aria-pressed", String(control === button));
+    });
+  });
+});
+
+setHeroReveal(50);

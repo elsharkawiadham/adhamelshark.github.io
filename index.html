@@ -5,19 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta
       name="description"
-      content="Adham Elsharkawi is an Applied Data Science and AI student learning through practical projects in data, AI, and creative technology."
+      content="Adham Elsharkawi, Data Science and AI student, is looking for a 20-week internship from September 2027."
     >
-    <meta name="theme-color" content="#F7F4E9">
-    <title>Adham Elsharkawi, Applied Data Science and AI Student</title>
+    <meta name="theme-color" content="#121827">
+    <title>Adham Elsharkawi | Data Science &amp; AI student</title>
     <link rel="stylesheet" href="styles.css">
     <script src="script.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <header class="site-header">
-      <a class="wordmark" href="#home" aria-label="Home">
-        <img class="brand-logo" src="assets/brand/adham-elsharkawi-logo.png" width="72" height="72" alt="">
+    <header class="site-header site-header--prototype">
+      <a class="wordmark" href="#home" aria-label="Adham Elsharkawi, home">
+        <span>Adham Elsharkawi</span>
       </a>
       <button
         class="menu-toggle"
@@ -30,32 +30,68 @@
         <span></span>
       </button>
       <nav class="site-nav" id="primary-navigation" aria-label="Main navigation">
-        <a href="#about">About</a>
+        <a href="#home" aria-current="page">Home</a>
         <a href="#projects">Projects</a>
         <a href="#skills">Skills</a>
-        <a href="#creative">Creative interests</a>
+        <a href="#about">About</a>
         <a href="#contact">Contact</a>
       </nav>
+      <button class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Light theme">
+        <span class="theme-toggle__label">Light theme</span>
+      </button>
     </header>
 
     <main id="main">
-      <section class="hero section-wrap" id="home" aria-labelledby="hero-title">
-        <div class="hero-copy">
-          <p class="eyebrow">Applied Data Science and AI student</p>
-          <h1 id="hero-title">Curious by nature<br>Practical by <span>design</span></h1>
-          <p class="hero-intro">
-            I’m Adham, a student exploring how data, AI, and software can solve
-            everyday problems, and how technology can create new possibilities
-            in fashion and cinema.
-          </p>
-          <div class="hero-actions">
-            <a class="button button-dark" href="#projects">Explore my projects</a>
-            <a class="text-link" href="#about">A little about me</a>
+      <section class="hero-prototype" id="home" aria-labelledby="hero-title">
+        <div class="hero-prototype__inner">
+          <div
+            class="hero-copy hero-copy--creative"
+            role="group"
+            tabindex="0"
+            aria-labelledby="hero-title"
+            aria-describedby="hero-creative-description"
+            data-hero-side="creative"
+          >
+            <h1 id="hero-title">Creative technologist</h1>
+            <p id="hero-creative-description">Exploring fashion, film, and immersive technology.</p>
           </div>
-        </div>
-        <div class="hero-note">
-          <span class="hero-note-label">Currently exploring</span>
-          <p>Applied AI<br>Data systems<br>Creative technology</p>
+          <figure class="hero-visual" aria-label="A portrait that reveals creative and technical imagery as the pointer moves">
+            <div class="hero-visual__artwork">
+              <img
+                class="hero-visual__avatar hero-visual__avatar--creative"
+                src="assets/hero/imagine-hero.png"
+                width="1672"
+                height="941"
+                alt=""
+                aria-hidden="true"
+                fetchpriority="high"
+              >
+              <img
+                class="hero-visual__avatar hero-visual__avatar--technical"
+                src="assets/hero/build-hero.png"
+                width="1672"
+                height="941"
+                alt=""
+                aria-hidden="true"
+                fetchpriority="high"
+              >
+            </div>
+          </figure>
+          <div
+            class="hero-copy hero-copy--technical"
+            role="group"
+            tabindex="0"
+            aria-labelledby="hero-technical-title"
+            aria-describedby="hero-technical-description"
+            data-hero-side="technical"
+          >
+            <h2 id="hero-technical-title">Applied AI builder</h2>
+            <p id="hero-technical-description">Building practical AI, data pipelines, and software.</p>
+          </div>
+          <div class="hero-visual__controls" role="group" aria-label="Choose a portrait view">
+            <button class="hero-visual__mode" type="button" data-hero-mode="creative" aria-pressed="false">Creative</button>
+            <button class="hero-visual__mode" type="button" data-hero-mode="technical" aria-pressed="false">Build</button>
+          </div>
         </div>
       </section>
 
@@ -88,54 +124,53 @@
         <div class="section-wrap">
           <div class="section-heading projects-heading">
             <div>
-              <p class="eyebrow">02 Selected work</p>
-              <h2 id="projects-title">Projects in progress</h2>
+              <p class="eyebrow">02 Built while learning</p>
+              <h2 id="projects-title">Things I’m learning by building</h2>
             </div>
-            <p class="section-aside">A small collection of academic and personal work, shared with its current scope and limitations.</p>
           </div>
 
           <article class="project-card" aria-labelledby="gain-title">
-            <div class="project-topline">
-              <span class="project-number">01</span>
-              <span class="project-status">Experimental prototype, under development</span>
-            </div>
-            <div class="project-main project-main-gain">
-              <div class="project-title">
+            <header class="project-card__topline">
+              <span class="project-card__number">01</span>
+              <span class="project-card__status">Experimental prototype, under development</span>
+            </header>
+            <div class="project-card__main">
+              <header class="project-card__title">
                 <p class="eyebrow">Personal project</p>
                 <h3 id="gain-title">GAIN</h3>
                 <p class="project-subtitle">Personal Intelligence System</p>
-              </div>
-              <div class="project-feature">
-                <figure class="project-cover">
+              </header>
+              <div class="project-card__feature">
+                <figure class="project-card__cover">
                   <img
-                    class="project-cover-image"
+                    class="project-card__cover-image"
                     src="assets/projects/gain/cover/gain-logo.png"
                     width="1080"
                     height="1080"
                     alt="GAIN project logo"
                   >
                 </figure>
-                <div class="project-intro">
+                <div class="project-card__intro">
                   <p class="lead">
                     An exploration of how fragmented personal information might
                     become more useful when it can be searched and understood in
                     one place.
                   </p>
-                  <blockquote class="project-quote">
+                  <blockquote class="project-card__quote">
                     Orchestrating the pieces of an AI system raises practical
                     architecture questions, especially when models need to run
                     on personal hardware.
                   </blockquote>
                 </div>
               </div>
-              <div class="project-description">
+              <div class="project-card__description">
                 <p>
                   The current implementation is a local AI assistant built with
                   Python, Ollama, and SQLite. It supports local language-model
                   interaction, explicit memory management, PDF discovery and
                   document reading, and lexical search.
                 </p>
-                <div class="project-learning">
+                <div class="project-card__learning">
                   <h4>What I’m learning</h4>
                   <p>
                     Model choice and responsiveness are shaped by available
@@ -186,72 +221,74 @@
                 </li>
               </ul>
             </section>
-            <div class="project-tags">
-              <span>Python</span><span>Ollama</span><span>SQLite</span><span>Local AI</span><span>Document search</span>
-            </div>
-            <div class="evidence" aria-labelledby="gain-evidence-title">
-              <h4 id="gain-evidence-title">Project evidence</h4>
-              <ul class="evidence-list">
-                <li>
-                  <a href="https://github.com/elsharkawiadham/GAIN">GAIN GitHub repository</a>
-                  <span class="evidence-unavailable">May require GitHub access</span>
-                </li>
-                <li>
-                  <a href="assets/projects/gain/diagrams/gain-core-architecture.svg">GAIN Core architecture diagram (SVG)</a>
-                  <span class="evidence-unavailable">Implemented Core only</span>
-                </li>
-                <li>
-                  <a href="assets/projects/gain/diagrams/gain-core-architecture.png">GAIN Core architecture diagram (PNG)</a>
-                  <span class="evidence-unavailable">3840 pixels wide</span>
-                </li>
-                <li>
-                  <a href="assets/projects/gain/documents/technical-overview.html">Technical overview</a>
-                  <span class="evidence-unavailable">Portfolio summary</span>
-                </li>
-                <li>
-                  <a href="assets/projects/gain/documents/validation-summary.html">Validation and testing summary</a>
-                  <span class="evidence-unavailable">Historical recorded evidence</span>
-                </li>
-                <li><span>Demonstration video</span><span class="evidence-unavailable">Not supplied for GAIN Core</span></li>
-                <li><span>Live demo</span><span class="evidence-unavailable">Not available</span></li>
-              </ul>
+            <div class="project-card__resources">
+              <div class="project-card__tags">
+                <span>Python</span><span>Ollama</span><span>SQLite</span><span>Local AI</span><span>Document search</span>
+              </div>
+              <div class="project-card__evidence" aria-labelledby="gain-evidence-title">
+                <h4 id="gain-evidence-title">Project evidence</h4>
+                <ul class="evidence-list">
+                  <li>
+                    <a href="https://github.com/elsharkawiadham/GAIN">GAIN GitHub repository</a>
+                    <span class="evidence-unavailable">May require GitHub access</span>
+                  </li>
+                  <li>
+                    <a href="assets/projects/gain/diagrams/gain-core-architecture.svg">GAIN Core architecture diagram (SVG)</a>
+                    <span class="evidence-unavailable">Implemented Core only</span>
+                  </li>
+                  <li>
+                    <a href="assets/projects/gain/diagrams/gain-core-architecture.png">GAIN Core architecture diagram (PNG)</a>
+                    <span class="evidence-unavailable">3840 pixels wide</span>
+                  </li>
+                  <li>
+                    <a href="assets/projects/gain/documents/technical-overview.html">Technical overview</a>
+                    <span class="evidence-unavailable">Portfolio summary</span>
+                  </li>
+                  <li>
+                    <a href="assets/projects/gain/documents/validation-summary.html">Validation and testing summary</a>
+                    <span class="evidence-unavailable">Historical recorded evidence</span>
+                  </li>
+                  <li><span>Demonstration video</span><span class="evidence-unavailable">Not supplied for GAIN Core</span></li>
+                  <li><span>Live demo</span><span class="evidence-unavailable">Not available</span></li>
+                </ul>
+              </div>
             </div>
           </article>
 
           <article class="project-card" aria-labelledby="patient-title">
-            <div class="project-topline">
-              <span class="project-number">02</span>
-              <span class="project-status">Academic team project</span>
-            </div>
-            <div class="project-main">
-              <div class="project-title">
+            <header class="project-card__topline">
+              <span class="project-card__number">02</span>
+              <span class="project-card__status">Academic team project</span>
+            </header>
+            <div class="project-card__main">
+              <header class="project-card__title">
                 <p class="eyebrow">Team project</p>
                 <h3 id="patient-title">Patient data<br>analysis system</h3>
                 <p class="project-subtitle">Java, SQLite, console application</p>
-              </div>
-              <div class="project-feature">
-                <div class="project-cover project-cover-unavailable" role="img" aria-label="No Patient Data Analysis System cover image was supplied">
+              </header>
+              <div class="project-card__feature">
+                <div class="project-card__cover project-card__cover--unavailable" role="img" aria-label="No Patient Data Analysis System cover image was supplied">
                   <span>Project cover image not supplied</span>
                 </div>
-                <div class="project-intro">
+                <div class="project-card__intro">
                   <p class="lead">
                     A Java and SQLite console application designed to load and
                     analyse laboratory datasets as an academic team project.
                   </p>
-                  <blockquote class="project-quote">
+                  <blockquote class="project-card__quote">
                     I helped coordinate the team, organise meetings and tasks,
                     manage our Git environment and OneDrive files, and contribute
                     to the initial data loading and analysis.
                   </blockquote>
                 </div>
               </div>
-              <div class="project-description">
+              <div class="project-card__description">
                 <p>
                   I also contributed code and helped shape the final direction
                   by bringing teammates’ ideas together and proposing
                   improvements.
                 </p>
-                <div class="project-learning">
+                <div class="project-card__learning">
                   <h4>Known limitations</h4>
                   <p>
                     CSV parsing, database schema consistency, and unit-aware
@@ -262,19 +299,21 @@
                 </div>
               </div>
             </div>
-            <div class="project-tags">
-              <span>Java</span><span>SQLite</span><span>Data analysis</span><span>Team coordination</span><span>Git</span>
-            </div>
-            <div class="evidence" aria-labelledby="patient-evidence-title">
-              <h4 id="patient-evidence-title">Project evidence</h4>
-              <ul class="evidence-list">
-                <li><span>GitHub repository</span><span class="evidence-unavailable">Coming soon</span></li>
-                <li><span>Screenshots</span><span class="evidence-unavailable">Coming soon</span></li>
-                <li><span>Architecture diagram</span><span class="evidence-unavailable">Coming soon</span></li>
-                <li><span>Demonstration video</span><span class="evidence-unavailable">Coming soon</span></li>
-                <li><span>Live demo</span><span class="evidence-unavailable">Not available</span></li>
-                <li><span>Reports &amp; documentation</span><span class="evidence-unavailable">Coming soon</span></li>
-              </ul>
+            <div class="project-card__resources">
+              <div class="project-card__tags">
+                <span>Java</span><span>SQLite</span><span>Data analysis</span><span>Team coordination</span><span>Git</span>
+              </div>
+              <div class="project-card__evidence" aria-labelledby="patient-evidence-title">
+                <h4 id="patient-evidence-title">Project evidence</h4>
+                <ul class="evidence-list">
+                  <li><span>GitHub repository</span><span class="evidence-unavailable">Coming soon</span></li>
+                  <li><span>Screenshots</span><span class="evidence-unavailable">Coming soon</span></li>
+                  <li><span>Architecture diagram</span><span class="evidence-unavailable">Coming soon</span></li>
+                  <li><span>Demonstration video</span><span class="evidence-unavailable">Coming soon</span></li>
+                  <li><span>Live demo</span><span class="evidence-unavailable">Not available</span></li>
+                  <li><span>Reports &amp; documentation</span><span class="evidence-unavailable">Coming soon</span></li>
+                </ul>
+              </div>
             </div>
           </article>
         </div>
@@ -310,32 +349,29 @@
         <div class="section-wrap creative-inner">
           <div class="creative-slideshow" aria-label="Creative media slideshow">
             <div class="creative-media-frame" id="creative-media-frame" aria-live="polite">
-              <video
-                controls
-                playsinline
-                preload="metadata"
-                poster="assets/creative/media/robot-headset-poster.png"
-                aria-label="Robot with a VR headset"
-              >
-                <source src="assets/creative/media/robot-headset.mp4" type="video/mp4">
-                Your browser does not support this video.
-              </video>
+              <iframe
+                src="https://www.instagram.com/reel/Ded9NhZRDVR/embed/"
+                title="Instagram Reel, Shared by @gain.n0w and @adham_elshark_"
+                loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allow="encrypted-media; picture-in-picture; web-share"
+                allowfullscreen
+              ></iframe>
             </div>
             <button class="creative-expand" type="button" aria-label="Open selected media in a larger view">Open larger view</button>
             <div class="creative-controls" aria-label="Slideshow controls">
               <button class="creative-previous" type="button" aria-label="Previous creative media item">←</button>
-              <p class="creative-counter" aria-live="polite" aria-atomic="true">01 / 04</p>
+              <p class="creative-counter" aria-live="polite" aria-atomic="true">01 / 03</p>
               <button class="creative-next" type="button" aria-label="Next creative media item">→</button>
             </div>
             <div class="creative-slide-caption" aria-live="polite" aria-atomic="true">
-              <p class="creative-category">Short-form video</p>
-              <p class="creative-caption">A robot figure wearing a VR headset.</p>
+              <p class="creative-category">Instagram Reel</p>
+              <p class="creative-caption">Shared by @gain.n0w and @adham_elshark_</p>
             </div>
             <div class="creative-progress" role="group" aria-label="Choose a creative media item">
               <button type="button" aria-label="Show media 1" aria-current="true"></button>
               <button type="button" aria-label="Show media 2"></button>
               <button type="button" aria-label="Show media 3"></button>
-              <button type="button" aria-label="Show media 4"></button>
             </div>
           </div>
           <div class="creative-copy">
